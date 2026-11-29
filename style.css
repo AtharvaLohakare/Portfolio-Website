@@ -3292,3 +3292,49 @@ body.is-loading {
 .contact-email:hover a {
     color: var(--primary);
 }
+
+
+
+
+/* ========================================
+   MOUSE SPOTLIGHT EFFECT
+======================================== */
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    pointer-events: none;
+
+    background: radial-gradient(
+        420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(53, 201, 154, 0.13),
+        transparent 70%
+    );
+
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+body.mouse-spotlight-active::after {
+    opacity: 1;
+}
+
+/* Slightly stronger glow in dark mode */
+body.dark-mode::after {
+    background: radial-gradient(
+        420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(53, 201, 154, 0.17),
+        transparent 70%
+    );
+}
+
+/* Disable on touch devices and reduced-motion settings */
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+    body::after {
+        display: none;
+    }
+}
+
+

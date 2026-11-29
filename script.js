@@ -695,3 +695,36 @@ sections.forEach(section => {
 
 
 });
+
+
+
+/* ========================================
+   MOUSE SPOTLIGHT EFFECT
+======================================== */
+
+(() => {
+    // Only enable on devices with a mouse or trackpad
+    if (window.matchMedia("(pointer: coarse)").matches) return;
+
+    let ticking = false;
+
+    document.addEventListener("pointermove", (event) => {
+        if (ticking) return;
+
+        ticking = true;
+
+        requestAnimationFrame(() => {
+            document.body.style.setProperty("--mouse-x", `${event.clientX}px`);
+            document.body.style.setProperty("--mouse-y", `${event.clientY}px`);
+            document.body.classList.add("mouse-spotlight-active");
+
+            ticking = false;
+        });
+    });
+
+    document.addEventListener("pointerleave", () => {
+        document.body.classList.remove("mouse-spotlight-active");
+    });
+})();
+
+
