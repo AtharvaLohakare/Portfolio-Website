@@ -6,6 +6,63 @@
 document.addEventListener("DOMContentLoaded", () => {
 
 
+
+
+// ============================================
+// NAVBAR ACTIVE LINK TRACKING
+// ============================================
+
+const navLinks = document.querySelectorAll(".nav-links a");
+const sections = document.querySelectorAll(
+    "#home, #about, #skills, #education, #project, #contact"
+);
+
+function setActiveNavLink(sectionId) {
+    navLinks.forEach(link => {
+        link.classList.toggle(
+            "active",
+            link.getAttribute("href") === `#${sectionId}`
+        );
+    });
+}
+
+// Update active link when clicking
+navLinks.forEach(link => {
+    link.addEventListener("click", () => {
+        const sectionId = link.getAttribute("href").substring(1);
+        setActiveNavLink(sectionId);
+
+        // Close mobile navigation after selecting a link
+        const mobileMenu = document.getElementById("click");
+        if (mobileMenu) {
+            mobileMenu.checked = false;
+        }
+    });
+});
+
+// Update active link while scrolling
+const navObserver = new IntersectionObserver(entries => {
+    const visibleSections = entries
+        .filter(entry => entry.isIntersecting)
+        .sort((a, b) =>
+            b.intersectionRatio - a.intersectionRatio
+        );
+
+    if (visibleSections.length > 0) {
+        setActiveNavLink(visibleSections[0].target.id);
+    }
+}, {
+    root: null,
+    rootMargin: "-20% 0px -60% 0px",
+    threshold: [0, 0.1, 0.25, 0.5, 0.75]
+});
+
+sections.forEach(section => {
+    navObserver.observe(section);
+});
+
+
+
     // 1. Cinematic page preloader - Animated 0% to 100%
 
     const preloader = document.getElementById("cinematicPreloader");

@@ -237,6 +237,7 @@ header {
     font-weight: 600;
     text-decoration: none;
     letter-spacing: .2px;
+    transition: color var(--transition);
 }
 
 .nav-links li a::after {
@@ -251,15 +252,29 @@ header {
     transition: width var(--transition);
 }
 
-.nav-links li a:hover,
+/* Active link */
 .nav-links li a.active {
     color: var(--primary);
 }
 
-.nav-links li a:hover::after,
 .nav-links li a.active::after {
     width: 100%;
 }
+
+/* Hover link */
+.nav-links li a:hover {
+    color: var(--primary);
+}
+
+.nav-links li a:hover::after {
+    width: 100%;
+}
+
+/* Hide the old active underline while hovering another link */
+.nav-links:hover li a.active:not(:hover)::after {
+    width: 0;
+}
+
 
 .menu-btn {
     display: none;
