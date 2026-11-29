@@ -3338,3 +3338,14 @@ body.dark-mode::after {
 }
 
 
+/* Custom cursor - desktop only */
+@media (pointer: fine) {
+    body,
+    a,
+    button,
+    input,
+    textarea,
+    select {
+        cursor: none !important;
+    }
+}
