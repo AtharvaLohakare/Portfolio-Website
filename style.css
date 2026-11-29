@@ -296,21 +296,34 @@ header {
     position: relative;
     min-height: 90vh;
     padding: calc(var(--header-height) + 90px) 6vw 70px;
+
     display: flex;
+    flex-direction: column;
     align-items: center;
+    justify-content: center;
+
     background:
-        radial-gradient(ellipse at 85% 25%, rgba(53, 201, 154, .12), transparent 38%),
+        radial-gradient(
+            ellipse at 85% 25%,
+            rgba(53, 201, 154, .12),
+            transparent 38%
+        ),
         var(--bg);
 }
 
 .home-content {
     width: min(100%, var(--container));
     margin: 0 auto;
+
     display: flex;
+    flex-direction: row;
     align-items: center;
     justify-content: space-between;
     gap: clamp(35px, 6vw, 90px);
+
+    flex: 0 0 auto;
 }
+
 
 .home-left-content {
     flex: 1 1 55%;
@@ -2588,12 +2601,14 @@ footer {
 
 .ai-chat-panel {
     position: fixed;
+    top: calc(var(--header-height) + 16px);
     right: 25px;
-    bottom: 160px;
-    z-index: 950;
+    bottom: 20px;
+    z-index: 1100;
 
     width: min(390px, calc(100vw - 35px));
-    height: min(560px, calc(100dvh - 190px));
+    max-height: calc(100dvh - var(--header-height) - 36px);
+    height: 560px;
 
     display: flex;
     flex-direction: column;
@@ -2607,15 +2622,13 @@ footer {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-
     transform: translateY(15px) scale(.97);
-    transform-origin: bottom right;
-
     transition:
-        opacity .25s ease,
-        visibility .25s ease,
-        transform .25s ease;
+        opacity .3s ease,
+        visibility .3s ease,
+        transform .3s ease;
 }
+
 
 .ai-chat-panel.active {
     opacity: 1;
@@ -2955,13 +2968,19 @@ body.dark-mode .social-icons a:hover {
         height: 53px;
     }
 
-    .ai-chat-panel {
-        right: 12px;
-        bottom: 143px;
-        width: calc(100vw - 24px);
-        height: min(530px, calc(100dvh - 165px));
-        border-radius: 17px;
-    }
+    
+.ai-chat-panel {
+    top: calc(var(--header-height) + 12px);
+    right: 12px;
+    bottom: 12px;
+
+    width: calc(100vw - 24px);
+    height: auto;
+    max-height: calc(100dvh - var(--header-height) - 24px);
+
+    border-radius: 17px;
+}
+
 
     .back-to-top {
         right: 18px;
@@ -3018,4 +3037,53 @@ body.dark-mode .social-icons a:hover {
     .ai-chat-status {
         animation: none;
     }
+}
+
+
+
+/* =========================================================
+   EMERALD NOIR — JAVASCRIPT COMPATIBILITY FIXES
+========================================================= */
+
+/* Preloader: matches script.js */
+.cinematic-preloader.hide-preloader {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* Custom cursor: matches script.js */
+.custom-cursor.cursor-active {
+    width: 38px;
+    height: 38px;
+    background: rgba(53, 201, 154, .2);
+}
+
+/* AI assistant: matches chatbot.js */
+.ai-chat-panel.ai-chat-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+}
+
+/* Skills: matches script.js IntersectionObserver */
+.skill-card {
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+        opacity .6s ease,
+        transform .6s ease,
+        background-color .3s ease,
+        border-color .3s ease;
+}
+
+.skill-card.skill-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Prevent page scrolling while preloader is active */
+body.is-loading {
+    overflow: hidden;
 }
