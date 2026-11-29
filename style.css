@@ -3102,3 +3102,130 @@ body.dark-mode .social-icons a:hover {
 body.is-loading {
     overflow: hidden;
 }
+
+
+
+
+/* ==========================================
+   INFINITE TECHNOLOGY MARQUEE
+========================================== */
+
+.portfolio-marquee {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 19px 0;
+    margin: 0;
+    background: linear-gradient(
+        90deg,
+        var(--surface-alt),
+        var(--surface),
+        var(--surface-alt)
+    );
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+/* Soft edge fade */
+.portfolio-marquee::before,
+.portfolio-marquee::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 90px;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.portfolio-marquee::before {
+    left: 0;
+    background: linear-gradient(
+        90deg,
+        var(--surface-alt),
+        transparent
+    );
+}
+
+.portfolio-marquee::after {
+    right: 0;
+    background: linear-gradient(
+        270deg,
+        var(--surface-alt),
+        transparent
+    );
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    animation: portfolioMarquee 32s linear infinite;
+}
+
+.marquee-group {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 32px;
+    padding-right: 32px;
+}
+
+.marquee-group span {
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    white-space: nowrap;
+    transition: color .3s ease;
+}
+
+.marquee-group i {
+    color: var(--primary);
+    font-size: 17px;
+    font-style: normal;
+}
+
+.portfolio-marquee:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+.portfolio-marquee:hover .marquee-group span {
+    color: var(--primary);
+}
+
+@keyframes portfolioMarquee {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .portfolio-marquee {
+        padding: 15px 0;
+    }
+
+    .marquee-group {
+        gap: 22px;
+        padding-right: 22px;
+    }
+
+    .marquee-group span {
+        font-size: 11px;
+        letter-spacing: 1.5px;
+    }
+
+    .marquee-group i {
+        font-size: 14px;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+        animation: none;
+    }
+}
