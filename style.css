@@ -1704,11 +1704,14 @@ header {
     letter-spacing: 2px;
 }
 
+
 .project-icon {
     width: 48px;
     height: 48px;
-    display: grid;
-    place-items: center;
+    flex: 0 0 48px;
+    position: relative;
+    display: inline-block;
+    box-sizing: border-box;
 
     border: 1px solid var(--border);
     border-radius: 14px;
@@ -1716,6 +1719,15 @@ header {
     color: var(--primary);
     font-size: 21px;
 }
+
+.project-icon::before {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    line-height: 1;
+}
+
 
 .project-card h2 {
     margin-bottom: 12px;
