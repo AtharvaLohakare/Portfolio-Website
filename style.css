@@ -1,4 +1,3 @@
-
 /* =========================================================
    ATHARVA PORTFOLIO — EMERALD NOIR DESIGN SYSTEM
    PART 1: FOUNDATION, NAVIGATION & HOME
@@ -318,11 +317,9 @@ header {
     justify-content: center;
 
     background:
-        radial-gradient(
-            ellipse at 85% 25%,
+        radial-gradient(ellipse at 85% 25%,
             rgba(53, 201, 154, .12),
-            transparent 38%
-        ),
+            transparent 38%),
         var(--bg);
 }
 
@@ -403,7 +400,9 @@ header {
 }
 
 @keyframes float {
-    0%, 100% {
+
+    0%,
+    100% {
         transform: translateY(0);
     }
 
@@ -598,7 +597,7 @@ header {
         transition: left .35s ease;
     }
 
-    #click:checked ~ ul.nav-links {
+    #click:checked~ul.nav-links {
         left: 0;
     }
 
@@ -778,11 +777,9 @@ header {
     width: 85%;
     aspect-ratio: 1;
     border-radius: 50%;
-    background: radial-gradient(
-        circle,
-        var(--accent-soft),
-        transparent 70%
-    );
+    background: radial-gradient(circle,
+            var(--accent-soft),
+            transparent 70%);
     z-index: 0;
 }
 
@@ -855,11 +852,9 @@ header {
     padding: 100px 7%;
     overflow: hidden;
     background:
-        radial-gradient(
-            ellipse at 10% 15%,
+        radial-gradient(ellipse at 10% 15%,
             rgba(53, 201, 154, .09),
-            transparent 38%
-        ),
+            transparent 38%),
         var(--bg);
 }
 
@@ -932,7 +927,9 @@ header {
 }
 
 @keyframes storyArrow {
-    0%, 100% {
+
+    0%,
+    100% {
         transform: translateY(0);
     }
 
@@ -1105,7 +1102,7 @@ header {
     height: 100%;
 }
 
-.skill-card > i {
+.skill-card>i {
     width: 55px;
     height: 55px;
     display: grid;
@@ -1269,6 +1266,7 @@ header {
 ========================================================= */
 
 @media (max-width: 900px) {
+
     .about,
     .story-section,
     .skills-section,
@@ -1329,6 +1327,7 @@ header {
 }
 
 @media (max-width: 480px) {
+
     .about,
     .story-section,
     .skills-section,
@@ -1447,7 +1446,7 @@ header {
     text-align: center;
 }
 
-.terminal-heading > span {
+.terminal-heading>span {
     display: inline-block;
     margin-bottom: 12px;
     color: var(--primary);
@@ -1620,11 +1619,9 @@ header {
 
 .project {
     background:
-        radial-gradient(
-            ellipse at 90% 10%,
+        radial-gradient(ellipse at 90% 10%,
             rgba(53, 201, 154, .09),
-            transparent 38%
-        ),
+            transparent 38%),
         var(--surface);
 }
 
@@ -1829,7 +1826,7 @@ header {
     flex-direction: column;
 }
 
-.contact-info > h2,
+.contact-info>h2,
 .contact-form h2 {
     margin-bottom: 12px;
     color: var(--text);
@@ -1838,7 +1835,7 @@ header {
     font-weight: 800;
 }
 
-.contact-info > p {
+.contact-info>p {
     margin-bottom: 28px;
     color: var(--text-muted);
     font-size: 14px;
@@ -1867,7 +1864,7 @@ header {
     font-size: 20px;
 }
 
-.contact-info-item > div {
+.contact-info-item>div {
     min-width: 0;
 }
 
@@ -2228,6 +2225,7 @@ footer {
 ========================================================= */
 
 @media (max-width: 900px) {
+
     .terminal-section,
     .project,
     .contact {
@@ -2273,6 +2271,7 @@ footer {
 }
 
 @media (max-width: 480px) {
+
     .terminal-section,
     .project,
     .contact {
@@ -2325,7 +2324,7 @@ footer {
         padding: 23px 19px;
     }
 
-    .contact-info > h2,
+    .contact-info>h2,
     .contact-form h2 {
         font-size: 21px;
     }
@@ -2478,11 +2477,9 @@ footer {
     width: min(80vw, 700px);
     aspect-ratio: 1;
     border-radius: 50%;
-    background: radial-gradient(
-        circle,
-        rgba(53, 201, 154, .13),
-        transparent 68%
-    );
+    background: radial-gradient(circle,
+            rgba(53, 201, 154, .13),
+            transparent 68%);
     pointer-events: none;
 }
 
@@ -2495,7 +2492,7 @@ footer {
     position: fixed;
     top: 0;
     left: 0;
-    z-index: 9998;
+    z-index: 10001;
 
     width: 17px;
     height: 17px;
@@ -2519,7 +2516,8 @@ footer {
     background: rgba(53, 201, 154, .2);
 }
 
-@media (hover: none), (pointer: coarse) {
+@media (hover: none),
+(pointer: coarse) {
     .custom-cursor {
         display: none !important;
     }
@@ -2706,7 +2704,7 @@ footer {
     font-weight: 800;
 }
 
-.ai-chat-title > span {
+.ai-chat-title>span {
     display: flex;
     align-items: center;
     gap: 6px;
@@ -2915,7 +2913,9 @@ footer {
 }
 
 @keyframes emeraldPulse {
-    0%, 100% {
+
+    0%,
+    100% {
         box-shadow: 0 0 0 0 rgba(53, 201, 154, .2);
     }
 
@@ -2956,11 +2956,9 @@ footer,
 
 body.dark-mode .home {
     background:
-        radial-gradient(
-            ellipse at 85% 25%,
+        radial-gradient(ellipse at 85% 25%,
             rgba(53, 201, 154, .11),
-            transparent 38%
-        ),
+            transparent 38%),
         var(--bg);
 }
 
@@ -2995,18 +2993,18 @@ body.dark-mode .social-icons a:hover {
         height: 53px;
     }
 
-    
-.ai-chat-panel {
-    top: calc(var(--header-height) + 12px);
-    right: 12px;
-    bottom: 12px;
 
-    width: calc(100vw - 24px);
-    height: auto;
-    max-height: calc(100dvh - var(--header-height) - 24px);
+    .ai-chat-panel {
+        top: calc(var(--header-height) + 12px);
+        right: 12px;
+        bottom: 12px;
 
-    border-radius: 17px;
-}
+        width: calc(100vw - 24px);
+        height: auto;
+        max-height: calc(100dvh - var(--header-height) - 24px);
+
+        border-radius: 17px;
+    }
 
 
     .back-to-top {
@@ -3054,6 +3052,7 @@ body.dark-mode .social-icons a:hover {
 ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
+
     .cinematic-preloader,
     .custom-cursor,
     .ai-chat-panel,
@@ -3128,12 +3127,10 @@ body.is-loading {
     overflow: hidden;
     padding: 19px 0;
     margin: 0;
-    background: linear-gradient(
-        90deg,
-        var(--surface-alt),
-        var(--surface),
-        var(--surface-alt)
-    );
+    background: linear-gradient(90deg,
+            var(--surface-alt),
+            var(--surface),
+            var(--surface-alt));
     border-top: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
 }
@@ -3152,20 +3149,16 @@ body.is-loading {
 
 .portfolio-marquee::before {
     left: 0;
-    background: linear-gradient(
-        90deg,
-        var(--surface-alt),
-        transparent
-    );
+    background: linear-gradient(90deg,
+            var(--surface-alt),
+            transparent);
 }
 
 .portfolio-marquee::after {
     right: 0;
-    background: linear-gradient(
-        270deg,
-        var(--surface-alt),
-        transparent
-    );
+    background: linear-gradient(270deg,
+            var(--surface-alt),
+            transparent);
 }
 
 .marquee-track {
@@ -3209,6 +3202,7 @@ body.is-loading {
     from {
         transform: translateX(0);
     }
+
     to {
         transform: translateX(-50%);
     }
@@ -3257,11 +3251,9 @@ body::after {
     z-index: 9998;
     pointer-events: none;
 
-    background: radial-gradient(
-        420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-        rgba(53, 201, 154, 0.13),
-        transparent 70%
-    );
+    background: radial-gradient(420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+            rgba(53, 201, 154, 0.13),
+            transparent 70%);
 
     opacity: 0;
     transition: opacity 0.25s ease;
@@ -3273,15 +3265,14 @@ body.mouse-spotlight-active::after {
 
 /* Slightly stronger glow in dark mode */
 body.dark-mode::after {
-    background: radial-gradient(
-        420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-        rgba(53, 201, 154, 0.17),
-        transparent 70%
-    );
+    background: radial-gradient(420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+            rgba(53, 201, 154, 0.17),
+            transparent 70%);
 }
 
 /* Disable on touch devices and reduced-motion settings */
-@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+@media (pointer: coarse),
+(prefers-reduced-motion: reduce) {
     body::after {
         display: none;
     }
@@ -3290,6 +3281,7 @@ body.dark-mode::after {
 
 /* Custom cursor - desktop only */
 @media (pointer: fine) {
+
     body,
     a,
     button,
