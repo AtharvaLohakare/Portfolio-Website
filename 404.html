@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>404 - Page Not Found | Atharva Lohakare</title>
+    <meta name="robots" content="noindex, follow">
+    <meta name="theme-color" content="#087F5B">
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .not-found-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 20px;
+            text-align: center;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .not-found-content {
+            max-width: 650px;
+        }
+
+        .error-code {
+            font-size: clamp(100px, 25vw, 190px);
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -10px;
+            color: var(--primary);
+            text-shadow: 0 0 35px rgba(53, 201, 154, 0.2);
+        }
+
+        .not-found-content h1 {
+            margin: 20px 0 12px;
+            font-size: clamp(25px, 5vw, 38px);
+        }
+
+        .not-found-content p {
+            color: var(--text-muted);
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .home-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 25px;
+            border-radius: 10px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: .3s ease;
+        }
+
+        .home-button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(53, 201, 154, .25);
+        }
+
+        /* Keep the normal cursor visible on this page */
+        body.not-found-page,
+        body.not-found-page a {
+            cursor: auto !important;
+        }
+    </style>
+</head>
+
+<body class="not-found-page">
+
+    <main class="not-found-content">
+        <div class="error-code">404</div>
+
+        <h1>Oops! Page Not Found</h1>
+
+        <p>
+            The page you're looking for doesn't exist or may have been moved.
+            Let's get you back to somewhere familiar.
+        </p>
+
+        <a href="/" class="home-button">
+            <i class="fas fa-home"></i>
+            Back to Home
+        </a>
+    </main>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</body>
+</html>
