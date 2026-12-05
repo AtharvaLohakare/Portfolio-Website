@@ -1,6 +1,10 @@
 # 🌐 Atharva Lohakare — Personal Portfolio
 
-Welcome to my personal portfolio! I'm Atharva Lohakare, a developer interested in Python, web development, AI, and building useful digital experiences.
+Welcome to my personal portfolio!
+
+I'm Atharva Lohakare, a Computer Science and Engineering student specializing in Artificial Intelligence and Machine Learning at G H Raisoni College of Engineering, Nagpur.
+
+I'm an AI/ML learner and web developer interested in Python, Artificial Intelligence, Machine Learning, Generative AI, and building practical web applications.
 
 🔗 **Live Portfolio:** [atharvalohakare.netlify.app](https://atharvalohakare.netlify.app)
 
@@ -9,27 +13,26 @@ Welcome to my personal portfolio! I'm Atharva Lohakare, a developer interested i
 - 📱 **Responsive Design** — Adapts to desktop, tablet, and mobile screens.
 - 🌙 **Dark / Light Mode** — Switch between visual themes.
 - 💻 **Interactive Terminal** — Explore portfolio information through a terminal-style interface.
-- 👨‍💻 **About Section** — Learn more about me.
-- ⚡ **Skills Section** — Explore my technical skills.
+- 👨‍💻 **About Section** — Learn about my background and interests.
+- ⚡ **Skills Section** — Explore my technical skills and learning areas.
 - 🛤️ **My Journey** — Discover my learning and development journey.
 - 🚀 **Projects Section** — Explore my development projects.
 - 🎓 **Education Section** — View my educational background.
 - 📩 **Contact Form** — Get in touch through the website.
-- 🤖 **Built-in Chat Assistant** — Interact with the portfolio assistant.
+- 🤖 **Portfolio Assistant** — A built-in keyword-based assistant that answers predefined questions about my portfolio.
 - 🖱️ **Custom Cursor** — Enhanced desktop browsing experience.
 - 🎬 **Cinematic Preloader** — Animated website loading screen.
 - ✨ **Scroll Animations** — Smooth visual effects while navigating.
 - 🔍 **Custom 404 Page** — A personalized page for unavailable URLs.
 
-## 🛠️ Tech Stack
+## 🛠️ Technologies
 
-- HTML5
-- CSS3
-- JavaScript
-- Font Awesome
-- Boxicons
-- Google Apps Script
-- Netlify
+- **Frontend:** HTML5, CSS3, JavaScript
+- **Programming:** Python, C
+- **Database & Data:** SQL
+- **Libraries & Icons:** Font Awesome, Boxicons
+- **Integration:** Google Apps Script
+- **Deployment:** Netlify
 
 ## 📂 Project Structure
 
@@ -47,7 +50,8 @@ Portfolio-Website/
 ├── developer.png
 ├── robots.txt
 ├── sitemap.xml
-└── README.md
+├── README.md
+└── backup.css
 ```
 
 ## 🌍 Deployment
