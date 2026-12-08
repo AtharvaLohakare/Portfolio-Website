@@ -728,3 +728,80 @@ sections.forEach(section => {
 })();
 
 
+
+
+
+
+
+
+
+
+
+
+
+document.addEventListener("DOMContentLoaded", function () {
+    const modal = document.getElementById("legalModal");
+
+    if (!modal) return;
+
+    const policies = {
+        terms: document.getElementById("termsPolicy"),
+        privacy: document.getElementById("privacyPolicy"),
+        cookies: document.getElementById("cookiesPolicy")
+    };
+
+    let previousFocus = null;
+
+    function openLegal(type) {
+        const selected = policies[type];
+
+        if (!selected) return;
+
+        Object.values(policies).forEach(policy => {
+            if (policy) policy.hidden = true;
+        });
+
+        selected.hidden = false;
+
+        previousFocus = document.activeElement;
+
+        modal.classList.add("active");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.classList.add("legal-modal-open");
+
+        const content = modal.querySelector(".legal-modal-content");
+        const closeButton = modal.querySelector(".legal-close");
+
+        content.scrollTop = 0;
+        closeButton.focus();
+    }
+
+    function closeLegal() {
+        if (!modal.classList.contains("active")) return;
+
+        modal.classList.remove("active");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("legal-modal-open");
+
+        if (previousFocus && typeof previousFocus.focus === "function") {
+            previousFocus.focus();
+        }
+    }
+
+    document.querySelectorAll("[data-legal-open]").forEach(link => {
+        link.addEventListener("click", function (event) {
+            event.preventDefault();
+            openLegal(this.dataset.legalOpen);
+        });
+    });
+
+    modal.querySelectorAll("[data-legal-close]").forEach(button => {
+        button.addEventListener("click", closeLegal);
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            closeLegal();
+        }
+    });
+});
