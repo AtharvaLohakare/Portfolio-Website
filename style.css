@@ -3849,3 +3849,119 @@ body.legal-modal-open {
         cursor: auto !important;
     }
 }
+
+
+
+
+
+
+/* Robot container */
+.home-right-content {
+    flex: 0 1 45%;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+#robot-stage {
+    position: relative;
+    width: 100%;
+    max-width: 620px;
+    height: clamp(350px, 70vh, 700px);
+    min-height: 350px;
+}
+
+#robot-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+#robot-canvas canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.robot-hud {
+    position: absolute;
+    top: 12%;
+    left: 8%;
+    z-index: 2;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #087F5B;
+}
+
+.robot-status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #087F5B;
+    border-radius: 50%;
+    margin-right: 7px;
+    box-shadow: 0 0 10px #087F5B;
+}
+
+.robot-caption {
+    position: absolute;
+    bottom: 8%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    color: #087F5B;
+    font-size: 10px;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+    .home-right-content {
+        flex: 1 1 100%;
+        width: 100%;
+    }
+
+    #robot-stage {
+        max-width: 520px;
+        height: 500px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .home-right-content {
+        width: 100%;
+        min-width: 0;
+    }
+
+    #robot-stage {
+        width: 100%;
+        max-width: 380px;
+        height: 390px;
+        min-height: 320px;
+        margin: 0 auto;
+    }
+
+    .robot-hud {
+        top: 5%;
+        left: 5%;
+        font-size: 9px;
+    }
+
+    .robot-caption {
+        bottom: 4%;
+        font-size: 9px;
+    }
+}
+
+/* Small phones */
+@media (max-width: 380px) {
+    #robot-stage {
+        height: 320px;
+        min-height: 300px;
+    }
+}

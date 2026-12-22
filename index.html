@@ -51,6 +51,14 @@
 
     <meta name="google-site-verification" content="95VU14gfQc2JCMKde_Hg_e46s80-zeuTFjtK2mBpY38" />
 
+
+    <script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+  }
+}
+</script>
     <!-- Structured Data: Person + Website -->
     <script type="application/ld+json">
     {
@@ -219,10 +227,23 @@
 
             </div>
 
-            <div class="home-right-content">
-                <img src="developer.png" alt="Illustration of a web developer at work">
+            
+<div class="home-right-content">
+    <div id="robot-stage" aria-hidden="true">
+        <div class="robot-hud">
+            <span class="robot-status-dot"></span>
+            AI CORE ONLINE
+        </div>
 
-            </div>
+        <div id="robot-canvas"></div>
+
+        <div class="robot-caption">
+            <span>SCROLL TO EXPLORE</span>
+            <span class="robot-scroll-line"></span>
+        </div>
+    </div>
+</div>
+
 
         </div>
 
@@ -1183,6 +1204,9 @@
     <script src="chatbot.js"></script>
 
 
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script type="module" src="./robot-scroll.js"></script>
 
     <!-- <script src="https://unpkg.com/scrollreveal"></script>
     <script src="script.js"></script>
