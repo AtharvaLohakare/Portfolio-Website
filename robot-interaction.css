@@ -1,0 +1,377 @@
+
+/* =========================================================
+   INTERACTIVE ROBOT — EMERALD PORTFOLIO
+========================================================= */
+
+#robot-stage {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    max-width: 620px;
+    height: clamp(380px, 70vh, 680px);
+    min-height: 350px;
+    overflow: visible;
+    touch-action: pan-y;
+}
+
+#robot-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+#robot-canvas canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    cursor: pointer;
+    outline: none;
+}
+
+.home-right-content {
+    flex: 0 1 45%;
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ---------- HUD ---------- */
+
+.robot-hud {
+    position: absolute;
+    top: 9%;
+    left: 5%;
+    z-index: 3;
+
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 9px 13px;
+    border: 1px solid var(--border);
+    border-radius: 50px;
+
+    background: color-mix(in srgb, var(--surface) 85%, transparent);
+    backdrop-filter: blur(12px);
+
+    color: var(--primary);
+    font-family: monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+
+    pointer-events: none;
+}
+
+.robot-status-dot {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #35c99a;
+    box-shadow: 0 0 12px #35c99a;
+    animation: robotStatusPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes robotStatusPulse {
+    0%, 100% {
+        opacity: 1;
+        box-shadow: 0 0 12px #35c99a;
+    }
+
+    50% {
+        opacity: .45;
+        box-shadow: 0 0 3px #35c99a;
+    }
+}
+
+/* ---------- Caption ---------- */
+
+.robot-caption {
+    position: absolute;
+    bottom: 9%;
+    left: 50%;
+    z-index: 3;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    transform: translateX(-50%);
+
+    color: var(--primary);
+    font-family: monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    white-space: nowrap;
+
+    pointer-events: none;
+}
+
+.robot-scroll-line {
+    width: 35px;
+    height: 1px;
+    background: var(--primary);
+    animation: robotLine 1.5s ease-in-out infinite;
+}
+
+@keyframes robotLine {
+    0%, 100% {
+        transform: scaleX(.4);
+        opacity: .4;
+    }
+
+    50% {
+        transform: scaleX(1);
+        opacity: 1;
+    }
+}
+
+/* ---------- Interactive button ---------- */
+
+.robot-interact-button {
+    position: absolute;
+    bottom: 1%;
+    left: 50%;
+    z-index: 6;
+
+    min-height: 42px;
+    padding: 10px 21px;
+
+    border: 1px solid var(--primary);
+    border-radius: 50px;
+
+    background: var(--surface);
+    color: var(--primary);
+
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .4px;
+
+    box-shadow: var(--shadow-md);
+
+    transform: translateX(-50%);
+    transition:
+        background .25s ease,
+        color .25s ease,
+        box-shadow .25s ease;
+}
+
+.robot-interact-button:hover {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 8px 25px rgba(8, 127, 91, .25);
+}
+
+/* ---------- Companion panel ---------- */
+
+.robot-companion {
+    position: absolute;
+    right: 0;
+    top: 18%;
+    z-index: 8;
+
+    width: min(300px, 85%);
+    padding: 18px;
+
+    border: 1px solid var(--border);
+    border-radius: 18px;
+
+    background: var(--surface);
+    color: var(--text);
+
+    box-shadow: var(--shadow-lg);
+    backdrop-filter: blur(15px);
+
+    animation: robotPanelIn .25s ease both;
+}
+
+.robot-companion[hidden] {
+    display: none !important;
+}
+
+@keyframes robotPanelIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.robot-companion-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.robot-companion-eyebrow {
+    color: var(--primary);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+}
+
+.robot-companion-header h3 {
+    margin-top: 4px;
+    color: var(--text);
+    font-family: 'Manrope', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.robot-companion-close {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+
+    border: 1px solid var(--border);
+    border-radius: 50%;
+
+    background: var(--surface-alt);
+    color: var(--text);
+
+    font-size: 20px;
+    line-height: 1;
+}
+
+.robot-companion-message {
+    margin: 15px 0;
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.robot-companion-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.robot-companion-actions button {
+    min-height: 37px;
+    padding: 8px 9px;
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    background: var(--surface-raised);
+    color: var(--primary);
+
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+
+    transition:
+        background .2s ease,
+        color .2s ease,
+        border-color .2s ease;
+}
+
+.robot-companion-actions button:hover {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: #fff;
+}
+
+.robot-companion-footer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-top: 16px;
+    padding-top: 12px;
+
+    border-top: 1px solid var(--border);
+
+    color: var(--text-soft);
+    font-family: monospace;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* ---------- Tablet ---------- */
+
+@media (max-width: 850px) {
+    .home-right-content {
+        width: 100%;
+        flex: 1 1 100%;
+    }
+
+    #robot-stage {
+        width: min(100%, 520px);
+        height: 490px;
+        margin: 0 auto;
+    }
+
+    .robot-companion {
+        right: 3%;
+        top: 12%;
+    }
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 520px) {
+    #robot-stage {
+        width: 100%;
+        height: 390px;
+        min-height: 320px;
+    }
+
+    .robot-hud {
+        top: 5%;
+        left: 2%;
+        padding: 7px 10px;
+        font-size: 9px;
+    }
+
+    .robot-caption {
+        bottom: 10%;
+        font-size: 8px;
+    }
+
+    .robot-interact-button {
+        bottom: 0;
+        font-size: 11px;
+    }
+
+    .robot-companion {
+        top: 12%;
+        right: 2%;
+        width: min(280px, 94%);
+        padding: 14px;
+    }
+}
+
+@media (max-width: 360px) {
+    #robot-stage {
+        height: 330px;
+    }
+
+    .robot-companion {
+        width: 96%;
+    }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .robot-status-dot,
+    .robot-scroll-line {
+        animation: none !important;
+    }
+
+    .robot-companion {
+        animation: none !important;
+    }
+}
