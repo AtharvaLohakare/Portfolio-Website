@@ -248,45 +248,7 @@ function initRobot() {
         }
     );
 
-    /* =====================================================
-       5. ANIMATED ENERGY RINGS
-    ===================================================== */
-
-    const ringGroup = new THREE.Group();
-    scene.add(ringGroup);
-
-    const ringColors = [
-        0x087f5b,
-        0x35c99a,
-        0x8affd2
-    ];
-
-    const rings = [];
-
-    for (let i = 0; i < 3; i++) {
-
-        const ring = new THREE.Mesh(
-            new THREE.TorusGeometry(
-                1.35 + i * 0.17,
-                0.009,
-                8,
-                120
-            ),
-
-            new THREE.MeshBasicMaterial({
-                color: ringColors[i],
-                transparent: true,
-                opacity: 0.3 - i * 0.06
-            })
-        );
-
-        // Keep the rings in the camera-facing XY plane.
-ring.rotation.set(0, 0, 0);
-ring.position.set(0, -1.35 + i * 0.09, -0.15);
-
-        ringGroup.add(ring);
-        rings.push(ring);
-    }
+    
 
     /* =====================================================
        6. FLOATING PARTICLES
