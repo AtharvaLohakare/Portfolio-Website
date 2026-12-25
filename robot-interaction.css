@@ -25,51 +25,6 @@
    AMBIENT ENERGY GLOW
 ========================================================= */
 
-#robot-stage::before {
-    content: "";
-
-    position: absolute;
-    z-index: 0;
-    inset: 12% 8%;
-
-    border-radius: 50%;
-
-    background:
-        radial-gradient(
-            ellipse,
-            var(--robot-glow) 0%,
-            rgba(8,127,91,.08) 42%,
-            transparent 72%
-        );
-
-    filter: blur(24px);
-
-    animation: robotAura 6s ease-in-out infinite;
-
-    pointer-events: none;
-}
-
-/* =========================================================
-   ORBITAL FRAME
-========================================================= */
-
-#robot-stage::after {
-    content: "";
-
-    position: absolute;
-    z-index: 2;
-    inset: 14% 12%;
-
-    border: 1px solid rgba(53,201,154,.15);
-    border-radius: 48% 52% 46% 54%;
-
-    transform: rotate(-18deg);
-
-    animation: robotOrbit 18s linear infinite;
-
-    pointer-events: none;
-}
-
 /* =========================================================
    3D ROBOT CANVAS
 ========================================================= */
@@ -629,14 +584,7 @@
         min-height: 400px;
     }
 
-    #robot-stage::before {
-        inset: 15% 4%;
-        filter: blur(18px);
-    }
-
-    #robot-stage::after {
-        inset: 18% 7%;
-    }
+    
 
     .robot-hud {
         top: 5%;
@@ -862,3 +810,4 @@
         animation: none !important;
     }
 }
+

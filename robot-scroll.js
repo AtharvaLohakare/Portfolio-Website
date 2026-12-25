@@ -280,8 +280,9 @@ function initRobot() {
             })
         );
 
-        ring.rotation.x = Math.PI / 2;
-        ring.position.y = -1.35 + i * 0.09;
+        // Keep the rings in the camera-facing XY plane.
+ring.rotation.set(0, 0, 0);
+ring.position.set(0, -1.35 + i * 0.09, -0.15);
 
         ringGroup.add(ring);
         rings.push(ring);
@@ -427,7 +428,11 @@ function initRobot() {
 
     greetingButton.type = "button";
     greetingButton.className = "robot-interact-button";
-    greetingButton.textContent = "Meet the robot";
+    greetingButton.innerHTML = `
+    <span class="meet-robot-dot"></span>
+    <span>Meet the Robot</span>
+    <span class="meet-robot-arrow">↗</span>
+`;
     greetingButton.setAttribute("aria-expanded", "false");
     greetingButton.setAttribute("aria-controls", "robotCompanion");
 
@@ -438,7 +443,11 @@ function initRobot() {
         companion.hidden = false;
 
         greetingButton.setAttribute("aria-expanded", "true");
-        greetingButton.textContent = "Close guide";
+        greetingButton.innerHTML = `
+    <span class="meet-robot-dot"></span>
+    <span>Close Guide</span>
+    <span class="meet-robot-arrow">×</span>
+`;
 
         setStatus("VISITOR DETECTED");
 
@@ -466,7 +475,11 @@ function initRobot() {
         companion.hidden = true;
 
         greetingButton.setAttribute("aria-expanded", "false");
-        greetingButton.textContent = "Meet the robot";
+        greetingButton.innerHTML = `
+    <span class="meet-robot-dot"></span>
+    <span>Meet the Robot</span>
+    <span class="meet-robot-arrow">↗</span>
+`;
 
         setStatus(getCurrentSectionStatus());
     }
@@ -533,10 +546,7 @@ function initRobot() {
         });
     });
 
-    renderer.domElement.addEventListener("click", () => {
-
-        if (companion.hidden) openCompanion();
-    });
+    
 
     /* =====================================================
        10. SECTION AWARENESS
@@ -634,19 +644,7 @@ function initRobot() {
             // GLB animations.
             if (robotMixer) robotMixer.update(delta);
 
-            // Energy rings.
-            ringGroup.rotation.y = elapsed * 0.16;
-            ringGroup.rotation.x = Math.sin(elapsed * 0.55) * 0.045;
-
-            ringGroup.scale.setScalar(
-                1 + Math.sin(elapsed * 1.35) * 0.018
-            );
-
-            rings.forEach((ring, index) => {
-
-                ring.material.opacity =
-                    0.22 + Math.sin(elapsed * 1.4 + index) * 0.08;
-            });
+            
 
             // Core energy pulse.
             coreLight.intensity = 10 + Math.sin(elapsed * 2) * 2.5;
