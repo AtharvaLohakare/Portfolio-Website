@@ -324,40 +324,53 @@ function initRobot() {
     scene.add(particles);
 
     /* =====================================================
-       7. MOUSE TRACKING
-    ===================================================== */
+   7. MANUAL DRAG ROTATION — LIMITED ANGLE
+===================================================== */
 
-    const pointerTarget = { x: 0, y: 0 };
-    const pointerCurrent = { x: 0, y: 0 };
+    const MIN_ROTATION = -Math.PI / 3; // -60 degrees
+    const MAX_ROTATION = Math.PI / 3;  // +60 degrees
 
-    const desktopPointer = window.matchMedia(
-        "(hover: hover) and (pointer: fine)"
-    ).matches;
+    let isDragging = false;
+    let previousPointerX = 0;
+    let dragRotation = 0;
 
-    if (desktopPointer && !REDUCED_MOTION) {
+    renderer.domElement.style.cursor = "grab";
+    renderer.domElement.style.touchAction = "none";
 
-        stage.addEventListener("pointermove", (event) => {
+    renderer.domElement.addEventListener("pointerdown", (event) => {
+        isDragging = true;
+        previousPointerX = event.clientX;
 
-            const rect = stage.getBoundingClientRect();
+        renderer.domElement.setPointerCapture(event.pointerId);
+        renderer.domElement.style.cursor = "grabbing";
+        event.preventDefault();
+    });
 
-            pointerTarget.x = THREE.MathUtils.clamp(
-                ((event.clientX - rect.left) / rect.width) * 2 - 1,
-                -1,
-                1
-            );
+    renderer.domElement.addEventListener("pointermove", (event) => {
+        if (!isDragging) return;
 
-            pointerTarget.y = THREE.MathUtils.clamp(
-                ((event.clientY - rect.top) / rect.height) * 2 - 1,
-                -1,
-                1
-            );
-        });
+        const deltaX = event.clientX - previousPointerX;
+        previousPointerX = event.clientX;
 
-        stage.addEventListener("pointerleave", () => {
-            pointerTarget.x = 0;
-            pointerTarget.y = 0;
-        });
+        dragRotation += deltaX * 0.008;
+
+        dragRotation = THREE.MathUtils.clamp(
+            dragRotation,
+            MIN_ROTATION,
+            MAX_ROTATION
+        );
+
+        lookGroup.rotation.y = dragRotation;
+    });
+
+    function stopDragging() {
+        isDragging = false;
+        renderer.domElement.style.cursor = "grab";
     }
+
+    renderer.domElement.addEventListener("pointerup", stopDragging);
+    renderer.domElement.addEventListener("pointercancel", stopDragging);
+    renderer.domElement.addEventListener("lostpointercapture", stopDragging);
 
     /* =====================================================
        8. ROBOT COMPANION
@@ -591,52 +604,7 @@ function initRobot() {
         sectionElements.forEach(section => observer.observe(section));
     }
 
-    /* =====================================================
-       11. GSAP SCROLL ANIMATION
-    ===================================================== */
-
-    const gsap = window.gsap;
-    const ScrollTrigger = window.ScrollTrigger;
-
-    if (gsap && ScrollTrigger) {
-
-        gsap.registerPlugin(ScrollTrigger);
-
-        if (!REDUCED_MOTION) {
-
-            gsap.timeline({
-                scrollTrigger: {
-                    trigger: document.body,
-                    start: "top top",
-                    end: "bottom bottom",
-                    scrub: 1.4,
-                    invalidateOnRefresh: true
-                }
-            })
-                .to(scrollGroup.rotation, {
-                    y: Math.PI * 2,
-                    ease: "none"
-                }, 0)
-
-                .to(scrollGroup.position, {
-                    y: -0.35,
-                    ease: "none"
-                }, 0);
-        }
-
-        sectionElements.forEach(section => {
-
-            ScrollTrigger.create({
-                trigger: section,
-                start: "top 55%",
-                end: "bottom 45%",
-                onEnter: () => updateSection(section.id),
-                onEnterBack: () => updateSection(section.id)
-            });
-        });
-
-        ScrollTrigger.refresh();
-    }
+    
 
     /* =====================================================
        12. MAIN ANIMATION LOOP
@@ -657,17 +625,11 @@ function initRobot() {
 
         if (!REDUCED_MOTION) {
 
-            // Smooth head/body tracking.
-            pointerCurrent.x += (pointerTarget.x - pointerCurrent.x) * 0.055;
-            pointerCurrent.y += (pointerTarget.y - pointerCurrent.y) * 0.055;
-
-            lookGroup.rotation.y = pointerCurrent.x * 0.22;
-            lookGroup.rotation.x = -pointerCurrent.y * 0.12;
+            
 
             // Floating and breathing.
             idleGroup.position.y = Math.sin(elapsed * 1.25) * 0.065;
             idleGroup.rotation.z = Math.sin(elapsed * 0.7) * 0.018;
-            idleGroup.rotation.y = Math.sin(elapsed * 0.48) * 0.035;
 
             // GLB animations.
             if (robotMixer) robotMixer.update(delta);
